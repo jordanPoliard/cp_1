@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Feedback Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="page-background">
+    <form id="feedback-form">
+
+      <h1>User Feedback Form</h1>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" data-tooltip="Enter your full name">
+        <span class="char-count" id="name-count">0 characters</span>
+        <span class="error-message" id="name-error"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" data-tooltip="We'll never share your email">
+        <span class="char-count" id="email-count">0 characters</span>
+        <span class="error-message" id="email-error"></span>
+      </div>
+
+      <div class="field">
+        <label for="comments">Comments</label>
+        <textarea id="comments" rows="4" data-tooltip="Tell us what you think"></textarea>
+        <span class="char-count" id="comments-count">0 characters</span>
+        <span class="error-message" id="comments-error"></span>
+      </div>
+
+      <button type="submit" id="submit-btn">Submit Feedback</button>
+
+    </form>
+
+    <div id="feedback-display"></div>
+    <div id="tooltip" class="tooltip-hidden"></div>
+
+  </div>
+
+  <script src="cp_1.js"></script>
+</body>
+</html>
