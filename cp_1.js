@@ -1,12 +1,12 @@
-document.addEventListener("DOMContentLoaded", function(){
+document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("feedback-form");
     const feedbackDisplay = document.getElementById("feedback-display");
     const tooltip = document.getElementById("tooltip");
-    const pageBackground  = document.getElementById("page-background");
+    const pageBackground = document.getElementById("page-background");
 
     form.addEventListener("input", function (event) {
         const field = event.target;
-        const counter = document.getElementById(field.id + "-count"); 
+        const counter = document.getElementById(field.id + "-count");
         if (counter) {
             const len = field.value.length;
             counter.textContent = len + (len === 1 ? " character" : " characters");
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function(){
     form.addEventListener("mouseover", function (event) {
         const text = event.target.getAttribute("data-tooltip");
         if (text) {
-            const rect = event.target.getBoundingClientRect ()
+            const rect = event.target.getBoundingClientRect();
             tooltip.textContent = text;
             tooltip.style.left = rect.left + "px";
             tooltip.style.top = (rect.bottom + 6) + "px";
@@ -77,11 +77,13 @@ document.addEventListener("DOMContentLoaded", function(){
         feedbackDisplay.append(entry);
     }
 
-form.addEventListener("click", function (event) {
+    // Demonstrates event propagation: stopPropagation on the form prevents the
+    // click from bubbling up to the page-background listener below.
+    form.addEventListener("click", function (event) {
         event.stopPropagation();
     });
 
-pageBackground.addEventListener("click", function () {
+    pageBackground.addEventListener("click", function () {
         console.log("Background clicked - form events not triggered");
     });
 });
